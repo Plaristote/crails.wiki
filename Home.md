@@ -2,7 +2,7 @@
 ## Why Crails framework ?
 Because Rails' approach to web framework is not all wrong. We aim at providing a similar - although much simpler environment to the developers.
 
-Crails is fast and very light. And it helps you work with the fastest libraries around (for instance, the [ODB ORM](http://www.codesynthesis.com/products/odb).
+Crails is fast and very light. And it helps you work with the fastest libraries around (for instance, the [ODB ORM](http://www.codesynthesis.com/products/odb)).
 
 ## How does it work
 Crails is built upon the [cppnetlib](http://cpp-netlib.org/), which is a boost powered library that implements the http server and parser that our framework uses. Crails uses the cppnetlib to implement the *request pipe*, explained in the following diagram:
@@ -82,6 +82,9 @@ Crails is built upon the [cppnetlib](http://cpp-netlib.org/), which is a boost p
     the response
 ```
 ## What does it do for me ?
+### Security considerations
+Crails comes with SSL support, cookie encryption and CSRF tokens.
+
 ### Asset pipeline
 Crails comes with an asset pipeline, based on a Guardfile.
 It can compile your Javascript, Coffeescript and SCSS files.
@@ -90,5 +93,10 @@ It can compile your Javascript, Coffeescript and SCSS files.
 Crails is the first web framework to come with C++ templates. There are two modules, `html` and `json`, which, when included to your project, add support for the [ecpp](#) and [cjson](#) template files.
 // TODO write documentation for ecpp and cjson... link it here.
 
-### Security considerations
-Crails comes with SSL support, cookie encryption and CSRF tokens.
+### Modules
+The modules are pieces of crails that can be added to your project to bring some commonly needed, but not vital features.
+- crails-mail allows you to send mail. In combination with crails-html, you can also send html emails.
+- crails-image gives you a simple way of storing uploaded images, and can use ImageMagick to generate thumbnails.
+- crails-cache adds support for libmemcache
+- crails-odb adds support for the ODB ORM
+- crails-mongodb adds support for the MongoDB C++ legacy driver
