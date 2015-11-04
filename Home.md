@@ -95,8 +95,8 @@ Crails is the first web framework to come with C++ templates. There are two modu
 
 ### Modules
 The modules are pieces of crails that can be added to your project to bring some commonly needed, but not vital features.
-- crails-mail allows you to send mail. In combination with crails-html, you can also send html emails.
-- crails-image gives you a simple way of storing uploaded images, and can use ImageMagick to generate thumbnails.
-- crails-cache adds support for libmemcache
-- crails-odb adds support for the ODB ORM
-- crails-mongodb adds support for the MongoDB C++ legacy driver
+- **crails-mail** allows you to send mail. In combination with crails-html, you can also send html emails.
+- **crails-image** gives you a simple way of storing uploaded images, and can use ImageMagick to generate thumbnails.
+- **crails-cache** adds support for libmemcache
+- **crails-odb** adds support for the ODB ORM
+- **crails-mongodb** adds support for the MongoDB C++ legacy driver
