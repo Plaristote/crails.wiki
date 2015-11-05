@@ -4,8 +4,36 @@ Because Rails' approach to web framework is not all wrong. We aim at providing a
 
 Crails is fast and very light. And it helps you work with the fastest libraries around (for instance, the [ODB ORM](http://www.codesynthesis.com/products/odb)).
 
+## What does it do for me ?
+#### Comes with all the expected features
+Crails routes your requests, handles parameters, file uploads, and a can provide you with a session object.
+
+#### Security considerations
+Crails comes with SSL support, cookie encryption and CSRF tokens.
+
+#### Asset pipeline
+Crails comes with an asset pipeline, powered by [guard](https://github.com/guard/guard). It handles Javascript, CoffeeScript and SCSS.
+
+#### Docker images
+On our [crails-docker](https://github.com/Plaristote/crails-docker) repository, we provide docker images, compiling all dependencies of Crails over a debian image. It provides a complete environment for compiling and testing crails applications.
+
+###### Heroku support
+The `cedar14-compat` branch on the Crails and Crails Docker projects have been modified to work on Heroku's cedar14 image, allowing you to localy compile and directly deploy your application on Heroku.
+We also provide a buildpack: [heroku-buildpack-crails](https://github.com/Plaristote/heroku-buildpack-crails).
+
+#### Modules
+The modules are pieces of crails that can be added to your project to bring some commonly needed, but not vital features.
+- **crails-json** and **crails-html** gives the ability to write HTML and JSON templates in C++
+- **crails-mail** allows you to send mail. In combination with crails-html, you can also send html emails
+- **crails-image** gives you a simple way of storing uploaded images, and can use ImageMagick to generate thumbnails
+- **crails-cache** adds support for libmemcache
+- **crails-odb** adds support for the ODB ORM
+- **crails-mongodb** adds support for the MongoDB C++ legacy driver
+
 ## How does it work
-Crails is built upon the [cppnetlib](http://cpp-netlib.org/), which is a boost powered library that implements the http server and parser that our framework uses. Crails uses the cppnetlib to implement the *request pipe*, explained in the following diagram:
+Crails is built upon the [cppnetlib](http://cpp-netlib.org/), which is a boost powered library that implements the http server and parser that our framework uses.
+
+Crails uses the cppnetlib to implement the *request pipe*, a two-step process looping over _parsers_ and _handlers_, collecting data about the request, data about the response, before letting cppnetlib handle the rest. The following diagram describe this process:
 
 ```
   +------------+
@@ -81,25 +109,3 @@ Crails is built upon the [cppnetlib](http://cpp-netlib.org/), which is a boost p
   cppnetlib sends
     the response
 ```
-## What does it do for me ?
-### Security considerations
-Crails comes with SSL support, cookie encryption and CSRF tokens.
-
-### Asset pipeline
-Crails comes with an asset pipeline, powered by [guard](https://github.com/guard/guard). It handles Javascript, CoffeeScript and SCSS.
-
-### Docker images
-On our [crails-docker](https://github.com/Plaristote/crails-docker) repository, we provide docker images, compiling all dependencies of Crails over a debian image. It provides a complete environment for compiling and testing crails applications.
-
-##### Heroku support
-The `cedar14-compat` branch on the Crails and Crails Docker projects have been modified to work on Heroku's cedar14 image, allowing you to localy compile and directly deploy your application on Heroku.
-We also provide a buildpack: [heroku-buildpack-crails](https://github.com/Plaristote/heroku-buildpack-crails).
-
-### Modules
-The modules are pieces of crails that can be added to your project to bring some commonly needed, but not vital features.
-- **crails-json** and **crails-html** gives the ability to write HTML and JSON templates in C++
-- **crails-mail** allows you to send mail. In combination with crails-html, you can also send html emails
-- **crails-image** gives you a simple way of storing uploaded images, and can use ImageMagick to generate thumbnails
-- **crails-cache** adds support for libmemcache
-- **crails-odb** adds support for the ODB ORM
-- **crails-mongodb** adds support for the MongoDB C++ legacy driver
