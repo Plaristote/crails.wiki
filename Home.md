@@ -6,7 +6,7 @@ Crails is fast and very light. And it helps you work with the fastest libraries 
 
 ## What does it do for me ?
 #### Comes with all the expected features
-Crails routes your requests, handles parameters, file uploads, and a can provide you with a session object.
+Crails routes your requests, handles parameters, file uploads, and can provide you with a session object.
 
 #### Security considerations
 Crails comes with SSL support, cookie encryption and CSRF tokens.
