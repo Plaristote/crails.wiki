@@ -33,7 +33,7 @@ The modules are pieces of crails that can be added to your project to bring some
 ## How does it work
 Crails is built upon the [cppnetlib](http://cpp-netlib.org/), which is a boost powered library that implements the http server and parser that our framework uses.
 
-Crails uses the cppnetlib to implement the *request pipe*, a two-step process looping over _parsers_ and _handlers_, collecting data about the request, data about the response, before letting cppnetlib handle the rest. The following diagram describe this process:
+Crails uses the cppnetlib to implement the *request pipe*, a two-step process looping over _parsers_ and _handlers_, collecting data about the request, data about the response, before letting cppnetlib handle the rest. The following diagram describes this process:
 
 ```
   +------------+
