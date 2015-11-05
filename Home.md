@@ -86,17 +86,20 @@ Crails is built upon the [cppnetlib](http://cpp-netlib.org/), which is a boost p
 Crails comes with SSL support, cookie encryption and CSRF tokens.
 
 ### Asset pipeline
-Crails comes with an asset pipeline, based on a Guardfile.
-It can compile your Javascript, Coffeescript and SCSS files.
+Crails comes with an asset pipeline, powered by [guard](https://github.com/guard/guard). It handles Javascript, CoffeeScript and SCSS.
 
-### C++ View Templates
-Crails is the first web framework to come with C++ templates. There are two modules, `html` and `json`, which, when included to your project, add support for the [ecpp](#) and [cjson](#) template files.
-// TODO write documentation for ecpp and cjson... link it here.
+### Docker images
+On our [crails-docker](https://github.com/Plaristote/crails-docker) repository, we provide docker images, compiling all dependencies of Crails over a debian image. It provides a complete environment for compiling and testing crails applications.
+
+##### Heroku support
+The `cedar14-compat` branch on the Crails and Crails Docker projects have been modified to work on Heroku's cedar14 image, allowing you to localy compile and directly deploy your application on Heroku.
+We also provide a buildpack: [heroku-buildpack-crails](https://github.com/Plaristote/heroku-buildpack-crails).
 
 ### Modules
 The modules are pieces of crails that can be added to your project to bring some commonly needed, but not vital features.
-- **crails-mail** allows you to send mail. In combination with crails-html, you can also send html emails.
-- **crails-image** gives you a simple way of storing uploaded images, and can use ImageMagick to generate thumbnails.
+- **crails-json** and **crails-html** gives the ability to write HTML and JSON templates in C++
+- **crails-mail** allows you to send mail. In combination with crails-html, you can also send html emails
+- **crails-image** gives you a simple way of storing uploaded images, and can use ImageMagick to generate thumbnails
 - **crails-cache** adds support for libmemcache
 - **crails-odb** adds support for the ODB ORM
 - **crails-mongodb** adds support for the MongoDB C++ legacy driver
