@@ -45,7 +45,7 @@ Crails uses the cppnetlib to implement the *request pipe*, a two-step process lo
         |                          |
         |                          v
         v                Prepare a 500 response.
-  Request Parsers           Ends the request.
+  Request Parsers     cppnetlib sends the response
         |
         |
         v
