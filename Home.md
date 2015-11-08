@@ -11,6 +11,8 @@ Crails routes your requests, handles parameters, file uploads, exceptions, and c
 #### Security considerations
 Crails comes with SSL support, cookie encryption and CSRF tokens.
 
+Although we do not believe a properly designed C++ application needs anymore protection from null pointer issues than what is already provided by std's smart pointers, we do provide `safe_ptr`, an extension of std's `shared_ptr` which ensures an exception will be thrown if a null pointer is used.
+
 #### Asset pipeline
 Crails comes with an asset pipeline, powered by [guard](https://github.com/guard/guard). It handles Javascript, CoffeeScript and SCSS.
 
