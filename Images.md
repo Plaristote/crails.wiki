@@ -1,7 +1,7 @@
 ````C++
 void AvatarController::update()
 {
-  Params::File* avatar_file = params.get_upload("user[avatar]");
+  const Params::File* avatar_file = params.get_upload("user[avatar]");
 
   if (avatar_file)
     response["status"] = 422;
