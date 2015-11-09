@@ -12,7 +12,7 @@ void AvatarController::update()
 void AvatarController::set_avatar(const Crails::Params::File* file)
 {
   typedef odb::pgsql::query<User> query;
-  odb::pgsql::database& database = CRAILS_DATABASE(ODB, "main").get_database<odb::pgsql::database>();
+  odb::pgsql::database& database = CRAILS_DATABASE(ODB, "main").get_database();
   safe_ptr<User> user = database.query_one<User>(query::id == params["id"].as<unsigned long>());
 
   if (user)
