@@ -58,6 +58,11 @@ public:
     avatar.generate_thumbnails(); // you may want to do this in a task or thread, rather than during the client's request
   }
 
+  std::string get_avatar_path(const std::string& transformation_name = "")
+  {
+    return (Avatar(avatar_uid)).get_path(transformation_name);
+  }
+
 private:
   #pragma db id auto
   unsigned long id;
