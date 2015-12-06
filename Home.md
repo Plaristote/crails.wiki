@@ -5,6 +5,12 @@ Because Rails' approach to web framework is not all wrong. We aim at providing a
 Crails is fast and very light. And it helps you work with the fastest libraries around (for instance, the [ODB ORM](http://www.codesynthesis.com/products/odb)).
 
 ## What does it do for me ?
+#### Very lightweight
+The framework consumes very little memory, and has very efficient response time, when all the unused modules are disabled (which is our default configuration).
+
+#### C++ comfort
+The tools available to C++ developers for debugging and profiling will give you a great advantage over other technologies when it comes to optimizing your application.
+
 #### Comes with all the expected features
 Crails routes your requests, handles parameters, file uploads, exceptions, and can provide you with a session object.
 
