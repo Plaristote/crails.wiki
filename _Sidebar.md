@@ -6,3 +6,5 @@
 - [The Session](#)
 - [The Database (SQL)](#)
 - [The Database (Mongo)](#)
+# Advanced uses
+- [Tasks](https://github.com/Plaristote/crails/wiki/Tasks)
