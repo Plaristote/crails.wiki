@@ -7,6 +7,13 @@
 - [The Database (SQL)](#)
 - [The Database (Mongo)](#)
 
+## Modules
+- [JSON rendering](#)
+- [HTML rendering](#)
+- [Image processing](#)
+- [Mailing](#)
+- [Caching](#)
+
 ## Advanced uses
 - [Tasks](https://github.com/Plaristote/crails/wiki/Tasks)
 - [Use with Docker](https://github.com/Plaristote/crails/wiki/Use-with-Docker)
