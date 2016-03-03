@@ -7,7 +7,7 @@ $> crails task add my_task
 ```
 
 This will create a new directory `tasks/my_task`. It contains two files:
-- The CMakeLists is used during your application build to generate the task's binary.
+- The `CMakeLists.txt` file is used during your application build to generate the task's binary.
 - The `main.cpp` file contains the entry point of your task (the `main` function).
 
 ## Compile a task
