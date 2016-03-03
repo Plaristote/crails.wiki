@@ -9,3 +9,4 @@
 
 ## Advanced uses
 - [Tasks](https://github.com/Plaristote/crails/wiki/Tasks)
+- [Use with Docker](https://github.com/Plaristote/crails/wiki/Use-with-Docker)
