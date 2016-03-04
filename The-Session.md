@@ -2,7 +2,7 @@
 The `Crails::Params` object also provides a session object, allowing you to store variables that will then be saved using a method defined in `config/session_store.cpp`.
 By default, Crails uses the `CookieStore`, which simply stores your values as cookie variables. Some modules may provide additional storing methods, for instance using a database as a backend for the store.
 
-### Settings and getting session variables
+### Setting and getting session variables
 The session object uses a `DataTree`, and as such, has a similar interface to the `params` object. You can interact with your session object  that way:
 
 ```c++
@@ -14,11 +14,11 @@ void Router::initialize()
     Data session = params.get_session();
 
     response["headers"]["Content-Type"] = "text/plain";
-    if (session["old_value"].exists())
-      response["body"] = "Last time, we greeted " + session["old_value"].as<std::string>();
+    if (session["old_value"].exists()) // Checking if the session variable already exists
+      response["body"] = "Last time, we greeted " + session["old_value"].as<std::string>(); // Casting the session variable as a string
     else
       response["body"] = "This is the first time we greet someone";
-    session["old_value"] = params["value"].as<std::string>();
+    session["old_value"] = params["value"].as<std::string>(); // Storing the current 'value' params in the session variable for the next request
     return response;
   });
 }
