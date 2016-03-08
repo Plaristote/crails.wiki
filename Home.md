@@ -20,7 +20,7 @@ Crails comes with SSL support, cookie encryption and CSRF tokens.
 Although we do not believe a properly designed C++ application needs anymore protection from null pointer issues than what is already provided by std's smart pointers, we do provide `safe_ptr`, an extension of std's `shared_ptr` which ensures an exception will be thrown if a null pointer is used.
 
 #### Asset pipeline
-Crails comes with an asset pipeline, powered by [guard](https://github.com/guard/guard). It can crunch together your Javascript, CoffeeScript and SCSS assets, with the ability of minimizing them when you're on production mode.
+Crails comes with an asset pipeline, powered by [guard](https://github.com/guard/guard). It can crunch together your Javascript, CoffeeScript, TypeScript and SCSS assets, with the ability of minimizing them when you're on production mode.
 
 #### Docker images
 On our [crails-docker](https://github.com/Plaristote/crails-docker) repository, we provide docker images, compiling all dependencies of Crails over a debian image. It provides a complete environment for compiling and testing crails applications.
