@@ -35,7 +35,10 @@ The options for the plugin are as following:
 As you can see from the configuration, each build target is only a single file. That's because CrailsJs uses comments inside your javascript source to properly concatenate your files.
 CrailsJs' require system behaves very much like the one from `sprockets`. Anywhere in your code, you can write `//= require other-file.js` to make sure that a given file has been included in the target javascript file.
 
-Note that it also works with CoffeeScript, by using `#= require other-file.coffee` instead.
+Another helper, `//= require_tree folder` allows you to require all the files from a folder at once.
+
+- Note that it also works with CoffeeScript, by using `#= require other-file.coffee` instead.
+- Note that files will only be required once. If you wish to include them several times, use `//= include file.js` instead.
 
 ###### Multi-language
 You should be able to mix Javascript and CoffeeScript, or Javascript and TypeScript.
