@@ -53,27 +53,3 @@ void route_endpoint(Crails::Params& params)
     std::cout << "No file upload named 'avatar'" << std::endl;
 }
 ```
-
-### Session
-The `Params` object also exposes the `Session` object to you:
-
-```C++
-void route_handler(Crails::Params& params)
-{
-  Data          session = params.get_session();
-
-  if (session["user_id"].exists())
-  {
-    unsigned long user_id = session["user_id"];
-    std::string   auth_token = session["auth_token"];
-
-    std::cout << "User " << user_id << " logged with authentication token '" << auth_token << '"' << std::endl;
-  }
-  else
-  {
-    session["user_id"] = 1;
-    session["auth_token"] = "dummy";
-    std::cout << "The session didn't have any user data. Run the request again and it'll have some." << std::endl;
-  }
-}
-```
