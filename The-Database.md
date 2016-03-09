@@ -1,5 +1,5 @@
 # Databases with Crails
-Crails is agnostic when it comes to databases. The only thing we provide is a tool to easily manage database configuration between several environment (production, development, test), and a tool to get a handle on a database connection.
+Crails is agnostic when it comes to databases. The only thing we provide is a tool to easily manage database configuration between several environments (production, development, test), and a tool to get a handle on a database connection.
 
 This makes sense, because you should only maintain one connection per thread to a given database. Our `CRAILS_DATABASE` macro takes care of that, by returning a `thread_local` instance of a database, and triggering the connection if it hasn't been done yet.
 
