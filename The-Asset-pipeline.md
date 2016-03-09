@@ -21,8 +21,9 @@ For instance, to compile your assets, you would do `crails compile assets` (or, 
 
 ## The plugins
 #### CrailsJS
-CrailsJs is a javascript compiling and minimizing tool that we've developed to take care of the needs of everyone.
-If you include the `coffeescript` or `typescript-node` gems in your `Gemfile`, crailsjs will compile them to javascript for you.
+CrailsJS is a javascript compiling and minimizing tool that we've developed to take care of the needs of everyone. By default, it concatenates your javascript files together and outputs the result to your `public` directory.
+
+If you include the `coffeescript` or `typescript-node` gems in your `Gemfile`, CrailsJS will also compile them to javascript for you, before concatenating them with the rest of the files.
 
 ###### Configuring the guard plugin
 The options for the plugin are as following:
