@@ -4,6 +4,7 @@
 - [The Router](https://github.com/Plaristote/crails/wiki/The-Router)
 - [The Params](https://github.com/Plaristote/crails/wiki/The-Params)
 - [The Session](https://github.com/Plaristote/crails/wiki/The-Session)
+- [The Asset pipeline](https://github.com/Plaristote/crails/wiki/The-Asset-Pipeline)
 - [The Database](https://github.com/Plaristote/crails/wiki/The-Database)
 - -> [SQL](#)
 - -> [Mongo](#)
@@ -17,6 +18,5 @@
 - [Caching](#)
 
 ## Advanced uses
-- [Asset pipeline](#)
 - [Tasks](https://github.com/Plaristote/crails/wiki/Tasks)
 - [Use with Docker](https://github.com/Plaristote/crails/wiki/Use-with-Docker)
