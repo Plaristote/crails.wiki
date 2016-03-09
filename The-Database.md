@@ -47,6 +47,6 @@ The environment will be selected from the value of the `Crails::environment` glo
 
 The value returned depends on the database backend you've selected. For more details, see the next section by chosing the type of backend you want to use:
 
-### [SQL databases using ODB](#)
-### [MongoDB databases using mongo-cxx-driver](#)
-### [Redis databases using Redox](#)
+#### [SQL databases using ODB](#)
+#### [MongoDB databases using mongo-cxx-driver](#)
+#### [Redis databases using Redox](#)
