@@ -26,8 +26,10 @@ Crails comes with an asset pipeline, powered by [guard](https://github.com/guard
 Crails comes with a `docker` module, providing a docker image, compiling all dependencies of Crails over a debian image. It provides a complete environment for compiling and testing crails applications.
 
 ###### Heroku support
-The `cedar14-compat` branch on the Crails and Crails Docker projects have been modified to work on Heroku's cedar14 image, allowing you to localy compile and directly deploy your application on Heroku.
+The `cedar14-compat` branch on the Crails projects have been modified(*) to work on Heroku's cedar14 image, allowing you to localy compile and directly deploy your application on Heroku.
 We also provide a buildpack: [heroku-buildpack-crails](https://github.com/Plaristote/heroku-buildpack-crails).
+
+(*) cedar14 comes with an older version of the gcc compiler, which forced us to write shims for the C++11 features that weren't yet implemented (eg: `thread_local`).
 
 #### Modules
 The modules are pieces of crails that can be added to your project to bring some commonly needed, but not vital features.
