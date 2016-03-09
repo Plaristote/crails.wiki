@@ -23,7 +23,7 @@ Although we do not believe a properly designed C++ application needs anymore pro
 Crails comes with an asset pipeline, powered by [guard](https://github.com/guard/guard). It can crunch together your Javascript, CoffeeScript, TypeScript and SCSS assets, with the ability of minimizing them when you're on production mode.
 
 #### Docker images
-On our [crails-docker](https://github.com/Plaristote/crails-docker) repository, we provide docker images, compiling all dependencies of Crails over a debian image. It provides a complete environment for compiling and testing crails applications.
+Crails comes with a `docker` module, providing a docker image, compiling all dependencies of Crails over a debian image. It provides a complete environment for compiling and testing crails applications.
 
 ###### Heroku support
 The `cedar14-compat` branch on the Crails and Crails Docker projects have been modified to work on Heroku's cedar14 image, allowing you to localy compile and directly deploy your application on Heroku.
