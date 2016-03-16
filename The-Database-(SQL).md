@@ -13,6 +13,9 @@ If ODB wasn't installed when you first compiled Crails, re-compile it now. It wi
 #### Adding the crails-odb module
 In your Crails application, use the `crails module odb install` command. It will change your `CMakeLists.txt` to compile your server with `libcrails-odb`, and add the `crails-odb` task to your `Guardfile`.
 
+#### Managing backends support
+You can enable or disable the support for some SQL backends using the `ODB_WITH...` options that were added to your `CMakeLists.txt`.
+
 ## Using the ODB guard plugin
 When using the ODB ORM, you are supposed to use the odb compiler on your models. The CrailsODB guard plugin takes care of running the odb compiler on all the `hpp` files it finds in the folder `app/models/`, unless they don't contain any occurences of `#pragma db`.
 
@@ -50,15 +53,15 @@ odb compiler options available from CrailsODB guard plugin:
 ```
 
 We also provide our own options:
-- `backends`: use it to specify which sql backends you will be using. Enables the `--multi-database` option if you specify several backends.
 - `requires`: prepends include directives to `hxx_prologue`.
+- `embed_schema`: set to true if you want your databases to be manageable directly from the server, using the `ODB::Database::migrate` and `ODB::Database::drop` methods (defaults to false which makes it only available to the `odb_migrate` task).
 
 Here's a example of configuration for an application using PostgreSQL, and setting odb's default pointer type to a custom class defined in `app/my_ptr_type.hpp`.
 
 ```ruby
 # Guardfile
 group :before_compile do
-  guard 'crails-odb', backends: [:pgsql], requires: ["app/my_ptr_type.hpp"], default_pointer: "my_ptr_type" do
+  guard 'crails-odb', requires: ["app/my_ptr_type.hpp"], default_pointer: "my_ptr_type" do
     watch(%r{app/models/.+h(pp|xx)?$})
   end
 end
