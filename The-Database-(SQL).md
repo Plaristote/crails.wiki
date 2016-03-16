@@ -26,6 +26,19 @@ The task take the key of your database configuration in `config/databases.cpp` a
 ```
 build/tasks/odb_migrate/task my_sql_db
 ```
+###### Creating a database
+By default, the `odb_migrate` task doesn't create your database if it does not exist. You can try using the option `-c` if you want to create the database as well.
+```
+build/tasks/odb_migrate/task -c my_sql_db
+```
+Note that this is only supported for PostgreSQL right now. Also, if the user configured for your database does not have the right to create a database, you need to edit `tasks/odb_migrate/main.cpp` and make sure the call to `ODB::Database::create_from_settings` has the credentials of a user who can create users and databases in its parameters.
+
+###### Dropping the schema
+If you wish to drop the schema for your database, use the option `-d`:
+```
+build/tasks/odb_migrate/task -d my_sql_db
+```
+
 ###### Notes about odb_migrate
 - `odb_migrate` does not create the database for you: unless you are using sqlite, you will have to create it yourself before launching a migration
 - If you are not using odb's version pragma, you'll have to drop your database and migrate it again whenever there's a change to your database schema.
