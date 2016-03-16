@@ -7,8 +7,6 @@
 - [The Asset pipeline](https://github.com/Plaristote/crails/wiki/The-Asset-Pipeline)
 - [The Database](https://github.com/Plaristote/crails/wiki/The-Database)
 - -> [SQL](https://github.com/Plaristote/crails/wiki/The-Database-(SQL))
-- -> [Mongo](#)
-- -> [Redis](#)
 
 ## Modules
 - [JSON rendering](#)
