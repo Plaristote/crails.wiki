@@ -40,7 +40,7 @@ build/tasks/odb_migrate/task -d my_sql_db
 #### Using schema versions
 The `odb_migrate` task also supports odb's version feature, as long as you are using a single version for all your models.
 
-If you wish to implement specific behaviors during a migration, you should implement those in the `task/odb_migrate/main.cpp` file, between the `migrate_schema_pre` and `migrate_schema_post` calls.
+If you wish to implement specific behaviors during a migration, you should implement those in the `task/odb_migrate/main.cpp` file, by sending a lambda as a parameter when `database.migrate()` is called.
 
 #### Configuring the odb compiler
 The odb compiler provides many options, some of which you can specify as options of the CrailsODB guard plugin. These options are documented [here](http://codesynthesis.com/products/odb/doc/odb.xhtml).
