@@ -34,6 +34,8 @@ Hence, if your application uses 3rd party libraries, you need to make sure that 
 Your application package will be available in the `docker/crails-build` directory. You may create an archive from that folder and upload it to your production server.
 
 ## For Heroku users
+_WARNING_ this is not up to date, cedar14-compat has been replaced by gcc4-compat.
+
 The `cedar14-compat` branch contains a slightly different version of the Docker module, based on the `heroku:cedar14` container. It also comes with a `deploy` script which should allow you to deploy your Crails project on the Heroku platform in a single line of command:
 ```
   docker/deploy -a my-heroku-application
