@@ -47,6 +47,20 @@ The environment will be selected from the value of the `Crails::environment` glo
 
 The value returned depends on the database backend you've selected. For more details, see the next section by chosing the type of backend you want to use:
 
-#### [SQL databases using ODB](https://github.com/Plaristote/crails/wiki/The-Database-(SQL))
-#### [MongoDB databases using mongo-cxx-driver](#)
-#### [Redis databases using Redox](#)
+##### [SQL databases using ODB](https://github.com/Plaristote/crails/wiki/The-Database-(SQL))
+##### [MongoDB databases using mongo-cxx-driver](#)
+##### [Redis databases using Redox](#)
+
+#### Hot plugging of new databases
+If you want to connect to a database that isn't defined in the `config/databases.cpp` file, you may also use the `CRAILS_DATABASE_FROM_SETTINGS` macro:
+```cpp
+DataTree route_endpoint(Crails::Params& params)
+{
+  auto& database = CRAILS_DATABASE_FROM_SETTINGS(ODB, "unique_database_identifier", {
+    {"type", "sqlite"},
+    {"name", "db_name"}
+  });
+  // ..
+}
+```
+Make sure each different configuration has a different identifier. If an existing database with the same identifier is found, it will be returned and your configuration will be ignored.
