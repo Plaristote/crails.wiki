@@ -8,16 +8,17 @@ The router allow you to define routes, and match them to functors. With some sug
 #include <crails/router.hpp>
 
 using namespace Crails;
+using namespace std;
 
 void Router::initialize()
 {
-  match("GET", "/hello", [](Params& params) -> DataTree
+  match("GET", "/hello", [](Params& params, function<void(DataTree)> callback)
   {
     DataTree response;
 
     response["headers"]["Content-Type"] = "text/plain";
     response["body"] = "Hello World !";
-    return response;
+    callback(response);
   });
 }
 ```
@@ -26,7 +27,7 @@ void Router::initialize()
 Sometimes, you'll want your route to contain parameters. The route matcher can detect parameters in your route, and forward them to you using the `Crails::Params` object:
 
 ```C++
-match("GET", "/resource/:resource_id/nested/:id", [](Params& params) -> DataTree
+match("GET", "/resource/:resource_id/nested/:id", [](Params& params, function<void(DataTree)> callback)
 {
   DataTree response, response_body;
 
@@ -34,7 +35,7 @@ match("GET", "/resource/:resource_id/nested/:id", [](Params& params) -> DataTree
   response_body["nested_id"]   = params["id"].as<long>();
   response["headers"]["Content-Type"] = "application/json";
   response["body"] = response_body.as_data().to_json();
-  return response;
+  callback(response);
 });
 ```
 
