@@ -17,7 +17,9 @@ Guard will open and give you a prompt. The tasks will run on their own when need
 
 ### Executing a single group of plugins
 You may also run the tasks from a group from the command line, using the `crails compile` command.
-For instance, to compile your assets, you would do `crails compile assets` (or, if that's relevant for your Ruby environment, `bundle exec crails compile assets`).
+For instance, to compile your assets, you would do `crails compile assets`.
+
+You may also run each task individually: `crails compile sass` would only compile your stylesheets. Note that `crails compile` is a shortcut for the `compile` group (which means running `crails compile` is the same as running `crails compile compile`).
 
 ## The plugins
 #### CrailsJS
