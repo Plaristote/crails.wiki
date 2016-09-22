@@ -50,16 +50,20 @@ odb compiler options available from CrailsODB guard plugin:
 - output (defaults to lib/odb)
 - include_prefix (defaults to app/models)
 - table_prefix
-- cpp_version (defaults to c++11)
+- std (defaults to c++11)
 - default_pointer
 - hxx_prologue
 - ixx_prologue
 - cxx_prologue
 - schema_prologue
+- generate_session
+- at_once
+- embed_schema
 ```
 
 We also provide our own options:
 - `requires`: prepends include directives to `hxx_prologue`.
+- `defines`: provides -D options for the `odb`command (`defines: ['WITH_DEFINE']` would translate to `odb -DWITH_DEFILE`)
 - `embed_schema`: set to true if you want your databases to be manageable directly from the server, using the `ODB::Database::migrate` and `ODB::Database::drop` methods (defaults to false which makes it only available to the `odb_migrate` task).
 
 Here's a example of configuration for an application using PostgreSQL, and setting odb's default pointer type to a custom class defined in `app/my_ptr_type.hpp`.
