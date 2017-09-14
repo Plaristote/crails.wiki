@@ -32,8 +32,6 @@ Cookie encryption is disabled by default. You may enable it by editing the `conf
 
 Using encryption for your cookies may significantly impact your response time, and should only be used when your cookies may contain private data, or anything that may be used to steal a session.
 
-_*Warning*: cookie encryption is currently broken with the asynchronous server. If you use threads in your application, make sure they don't interact with OpenSSL, or disable cookie encryption._
-
 ### User session
 The laziest way to implement a user session would look like this:
 ```c++
