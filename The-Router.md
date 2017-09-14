@@ -91,6 +91,35 @@ public:
   // ...
 };
 ```
+
+###### Asynchronous controllers
+By default, Crails Controllers work in a synchronous way. If you want to implement asynchronous controllers, you will need to use `SetAsyncRoute` instead of `SetRoute`.
+Here's how you'd use `SetAsyncRoute` to reproduce the behavior of our first Hello World example:
+
+```C++
+class AsyncHelloController : public Crails::Controller
+{
+public:
+  AsyncHelloController(Crails::Params& params) : Controller(params) {}
+
+  void show(std::function<void()> done)
+  {
+    response["headers"]["Content-Type"] = "text/plain";
+    response["body"] = "Hello world !";
+    done();
+  }
+
+  // The initialize and finalize methods also take a std::function as parameter
+  // void initialize(std::function<void()> done) { done(); }
+  // void finalize(std::function<void()> done) { done(); }
+};
+
+void Router::initialize()
+{
+  SetAsyncRoute("GET", "/hello", AsyncHelloController, show);
+}
+```
+
 #### Crudify
 Crudify is a shortcut to generate CRUD-compliant routes to a resource:
 
