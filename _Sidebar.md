@@ -20,4 +20,4 @@
 - [Use with Docker](https://github.com/Plaristote/crails/wiki/Use-with-Docker)
 
 ## API Documentation
-- [DataTree](https://github/Plaristote/crails/wiki/The-DataTree-object)
+- [DataTree](https://github.com/Plaristote/crails/wiki/The-DataTree-object)
