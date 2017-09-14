@@ -4,6 +4,7 @@
 - [The Router](https://github.com/Plaristote/crails/wiki/The-Router)
 - [The Params](https://github.com/Plaristote/crails/wiki/The-Params)
 - [The Session](https://github.com/Plaristote/crails/wiki/The-Session)
+- [The Controller](https://github.com/Plaristote/cails/wiki/The-Controller)
 - [The Asset pipeline](https://github.com/Plaristote/crails/wiki/The-Asset-Pipeline)
 - [The Database](https://github.com/Plaristote/crails/wiki/The-Database)
 - -> [SQL](https://github.com/Plaristote/crails/wiki/The-Database-(SQL))
