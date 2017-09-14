@@ -18,6 +18,8 @@ Since it uses a property_tree, you can also minimize the impact of using a DataT
 datatree["user.firstname"] = "Francis";
 ```
 
+[See the documentation for the DataTree object](https://github.com/Plaristote/crails/wiki/The-DataTree-object).
+
 ### Parameters
 All the parameters collected in the url and the body of the request are provided to you through the root of the `Params` object. Here's an example displaying an uri parameter that is provided by the request `GET /route?param=value HTTP/1.1`:
 
