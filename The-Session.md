@@ -8,7 +8,7 @@ The session object uses a `DataTree`, and as such, has a similar interface to th
 ```c++
 void Router::initialize()
 {
-  match("GET", "/hello/:value", [](Params& params) -> DataTree
+  match("GET", "/hello/:value", [](Params& params, function<void(DataTree)> callback)
   {
     DataTree response;
     Data session = params.get_session();
@@ -19,7 +19,7 @@ void Router::initialize()
     else
       response["body"] = "This is the first time we greet someone";
     session["old_value"] = params["value"].as<std::string>(); // Storing the current 'value' params in the session variable for the next request
-    return response;
+    callback(response);
   });
 }
 ```
