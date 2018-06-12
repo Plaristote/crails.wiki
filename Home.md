@@ -17,19 +17,13 @@ Crails routes your requests, handles parameters, file uploads, exceptions, and c
 #### Security considerations
 Crails comes with SSL support, cookie encryption and CSRF tokens.
 
-Although we do not believe a properly designed C++ application needs anymore protection from null pointer issues than what is already provided by std's smart pointers, we do provide `safe_ptr`, an extension of std's `shared_ptr` which ensures an exception will be thrown if a null pointer is used.
-
 #### Asset pipeline
 Crails comes with an asset pipeline, powered by [guard](https://github.com/guard/guard). It can crunch together your Javascript, CoffeeScript, TypeScript and SCSS assets, with the ability of minimizing them when you're on production mode.
 
+The `crails-front` module also provides an asset pipeline so that you can develop the front-end of your application using C++ code that gets compiled to Javascript or WebASM, using [cheerp](https://www.leaningtech.com/cheerp)'s technology, thus effectively gaining the ability to share code between frontend and backend.
+
 #### Docker images
 Crails comes with a `docker` module, providing a docker image, compiling all dependencies of Crails over a debian image. It provides a complete environment for compiling and testing crails applications.
-
-###### gcc 4.8.4
-The `gcc4-compat` branch on the Crails projects have been modified(*) to work on Ubuntu 14.04 image, allowing you to localy compile and directly deploy your application on Heroku's cedar14, or EC2's Ubuntu images.
-For Heroku users, we also provide a buildpack: [heroku-buildpack-crails](https://github.com/Plaristote/heroku-buildpack-crails).
-
-(*) The branch makes the code compatible with gcc 4.8.4 and cmake 2.8. The master branch requires gcc 5 and cmake 3.
 
 #### Modules
 The modules are pieces of crails that can be added to your project to bring some commonly needed, but not vital features.
@@ -37,8 +31,13 @@ The modules are pieces of crails that can be added to your project to bring some
 - **crails-mail** allows you to send mail. In combination with crails-html, you can also send html emails
 - **crails-image** gives you a simple way of storing uploaded images, and can use ImageMagick to generate thumbnails
 - **crails-cache** adds support for libmemcache
-- **crails-odb** adds support for the ODB ORM
-- **crails-mongodb** adds support for the MongoDB C++ legacy driver
+- **crails-sidekic** implements a service to run background tasks on the server
+- **crails-odb** adds support for the [ODB ORM](http://www.codesynthesis.com/products/odb) (support for SQL databases)
+- **crails-sentry** adds an exception catcher that will log errors to a [Sentry](https://sentry.io) instance
+- **crails-sync** provides a pub/sub messaging client, running [Faye](https://faye.jcoglan.com)
+- **crails-xmlrpc** allows your crails server to act as an xmlrpc server, and provide a synchronous xmlrpc client
+- **crails-proxy** allows your crails server to act as a proxy
+- **crails-front** adds support for C++ to Javascript compilation, using [cheerp](https://www.leaningtech.com/cheerp)
 
 ## How does it work
 Crails is built upon the [cppnetlib](http://cpp-netlib.org/), which is a boost powered library that implements the http server and parser that our framework uses.
