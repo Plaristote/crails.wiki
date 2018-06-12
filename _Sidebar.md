@@ -10,11 +10,12 @@
 - -> [SQL](https://github.com/Plaristote/crails/wiki/The-Database-(SQL))
 
 ## Modules
-- [JSON rendering](#)
-- [HTML rendering](#)
-- [Image processing](#)
-- [Mailing](#)
-- [Caching](#)
+- [JSON rendering TODO](#)
+- [HTML rendering TODO](#)
+- [Image processing TODO](#)
+- [Mailing TODO](#)
+- [Caching TODO](#)
+- [XMLRPC](https://github.com/Plaristote/crails/wiki/XMLRPC)
 
 ## Advanced uses
 - [Tasks](https://github.com/Plaristote/crails/wiki/Tasks)
