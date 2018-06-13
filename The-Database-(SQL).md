@@ -119,7 +119,7 @@ shared_ptr<Person> get_person_from_id(unsigned long id)
   return database.query_one<Person>(odb::pgsql::query<Person>::id == person_id);
 }
 
-DataTree route_endpoint(Crails::Params& params)
+void route_endpoint(Crails::Params& params, std::function<void (DataTree)> callback)
 {
   DataTree response, response_object;
   shared_ptr<Person> person = get_person_from_id(params["id"].as<unsigned long>());
@@ -127,6 +127,128 @@ DataTree route_endpoint(Crails::Params& params)
   response_object["person"]["first_name"] = person->first_name;
   response_object["person"]["last_name"] = person->last_name;
   response["body"] = response_object["person"].to_json();
-  return response;
+  callback(response);
 }
 ```
+
+# Using Crails Models
+The crails-odb module also provides more advanced classes to work with your SQL databases.
+
+### Db::Model
+The `Db::Model` class serves as a basis for your future odb models.
+
+```cpp
+#ifndef  PERSON_HPP
+# define PERSON_HPP
+
+# include <crails/odb/model.hpp>
+
+# pragma db object pointer(std::shared_ptr)
+struct Person : public Db::Model
+{
+  // You do not need to declare an id attribute. Db::Model will handle the id.
+  // Declare your attributes as you would with any odb object
+  std::string firstname, lastname;
+
+  // Objects inheriting Db::Model will by default be bound to the "default" database.
+  // If you wish to use another database, you may overload the get_database_name method such as this:
+  std::string get_database_name() const { return "database_key"; }
+
+  // If you intend to use Db::Model with Db::Connection, you MUST provide a Count subclass such as:
+  #pragma db view pointer(std::shared_ptr) object(Person)
+  class Count
+  {
+    #pragma db column("count(" + Person::id + ")")
+    size_t value;
+  };
+
+  // The soft-delete behavior is disabled by default. Overload `with_soft_delete` to enable it:
+  bool with_soft_delete() const { return true; }
+
+  // The following hooks are also provided:
+  void before_save() {}
+  void after_save() {}
+  void before_destroy() {}
+  void after_destroy() {}
+};
+#endif
+```
+
+### The Db::Connection object
+The `Db::Connection` object handles a transactions for `Db::Model` objects.
+
+```cpp
+#include <crails/odb/connection.hpp>
+#include "app/models/person.hpp"
+#include "app/models/person-odb.hxx"
+
+void route_get_person(Crails::Params& params, std::function<void (DataTree)> callback)
+{
+  Db::Connection database;
+  DataTree response, response_object;
+  shared_ptr<Person> person;
+
+  database.find_one(person, params["id"].as<Db::id_type>());
+  response_object["person"]["first_name"] = person->first_name;
+  response_object["person"]["last_name"] = person->last_name;
+  response["body"] = response_object["person"].to_json();
+  callback(response);
+}
+
+void route_get_person_index(Crails::Params&, std::function<void (DataTree)> callback)
+{
+  Db::Connection database;
+  DataTree response, response_object;
+  odb::result<Person> persons;
+
+  database.find<Person>(persons);
+  for (const Person& person : persons)
+  {
+    std::stringstream id;
+    std::string string_id;
+    id << person.get_id();
+    id >> string_id;
+    response_object[string_id]["first_name"] = person.first_name;
+    response_object[string_id]["last_name"]  = person.last_name;
+  }
+  response["body"] = response_object.to_json();
+  callback(response);
+}
+
+void route_add_person(Crails::Params& params, std::function<void (DataTree)> callback)
+{
+  Db::Connection database;
+  DataTree response, response_object;
+  Person person;
+
+  person.first_name = params["person"]["first_name"];
+  person.last_name  = params["person"]["last_name"];
+  database.save(person); // will save the object to the database and set the Person's object id
+  database.commit();     // you must always commit your changes using `Db::Connection::commit`
+  response_object["person"]["id"] = person.get_id();
+  response["body"] = response_object["person"].to_json();
+  callback(response);
+}
+
+void route_delete_person(Crails::Params& params, std::function<void (DataTree)> callback)
+{
+  Db::Connection database;
+  DataTree response, response_object;
+  shared_ptr<Person> person;
+
+  database.find_one(person, params["id"].as<Db::id_type>());
+  if (person)
+  {
+    database.destroy(*person);
+    database.commit();
+  }
+  else
+    response["status"] = 404;
+  callback(response);
+}
+```
+
+##### Notes
+- Note that there can only be once instance of `Db::Connection` per thread. If such an instance already exists for the current thread, you can access it from anywhere using the global pointer defined as `Db::Connection::instance`.
+
+- If you use several databases, note that only one transaction can be opened at the same time, and transactions cannot be shared between databases. As a result, if you interact with a second database, without having committed the changes made to the first database, those changes will be rollbacked.
