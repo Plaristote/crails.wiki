@@ -42,7 +42,7 @@ Here's an exemple of handler displaying data about a file upload:
 ```C++
 void route_endpoint(Crails::Params& params)
 {
-  const Crails::Params::File* avatar_file = params.uploaded_file("avatar");
+  const Crails::Params::File* avatar_file = params.get_upload("avatar");
 
   if (avatar_file)
   {
